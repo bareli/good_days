@@ -4,6 +4,10 @@
 
 Google fetches the link from the internet, so it must use an external address: Home Assistant Cloud, or your external URL from *Settings → System → Network*.
 
+## Shabbat times in Google Calendar are in the wrong time zone
+
+The link sends times in UTC and names Home Assistant's time zone (since v0.11.2), so Google shows them in the zone of your Google account. If they are still off, check the time zone in Google Calendar (*Settings → General → Time zone*) and in Home Assistant (*Settings → System → General*), and that Home Assistant's location is right: candle lighting and havdalah are computed from it.
+
 ## I want to cancel a shared calendar link
 
 Anyone with the link can read the dates. In the panel choose **New link**: the old one stops working. Turn sharing off to disable it completely. Family notes are not included unless an admin ticks **Include family notes**.

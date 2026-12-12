@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.2 (2026-12-12)
+
+- **Calendar link time zone**: the calendar link (ICS feed) now names Home Assistant's time zone (`X-WR-TIMEZONE`), so Google Calendar shows a subscribed Good Days calendar in your zone instead of GMT+0. Event times are still sent in UTC and do not move.
+
 ## v0.11.1 (2026-10-22)
 
 - Test-only fix: the options-flow test now unloads its entry, so CI no longer fails with a lingering timer on the latest Home Assistant test package. No change to the integration's behaviour.

@@ -98,7 +98,10 @@ def _description(event, lang: str, include_notes: bool) -> str:
     return event.description(lang)
 
 
-def build_ics(events: Iterable, lang: str, now: dt.datetime, include_notes: bool = False) -> str:
+def build_ics(
+    events: Iterable, lang: str, now: dt.datetime, include_notes: bool = False, time_zone: str | None = None
+) -> str:
+    """Times stay UTC; X-WR-TIMEZONE only tells calendar apps (Google) which zone to show the calendar in."""
     stamp = _utc(now)
     name = NAMES.get(lang, NAMES["en"])
     lines = [
@@ -108,6 +111,10 @@ def build_ics(events: Iterable, lang: str, now: dt.datetime, include_notes: bool
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         f"X-WR-CALNAME:{_escape(name)}",
+    ]
+    if time_zone:
+        lines.append(f"X-WR-TIMEZONE:{_escape(time_zone)}")
+    lines += [
         f"REFRESH-INTERVAL;VALUE=DURATION:{REFRESH}",
         f"X-PUBLISHED-TTL:{REFRESH}",
     ]
@@ -126,6 +133,7 @@ async def async_feed(runtime: GoodDaysRuntime) -> str:
         bool(runtime.store.ics.get("holidays")),
         bool(runtime.store.ics.get("notes")),
         runtime.language,
+        runtime.hass.config.time_zone,
     )
     if runtime.ics_cache and runtime.ics_cache[0] == key:
         return runtime.ics_cache[1]
@@ -141,7 +149,9 @@ async def _async_build(runtime: GoodDaysRuntime, now: dt.datetime) -> str:
         holidays = await runtime.async_events_between(start, end)
         events += [e for e in holidays if e.category in runtime.categories]
     events.sort(key=lambda e: (e.start, e.uid))
-    return build_ics(events, runtime.language, now, bool(runtime.store.ics.get("notes")))
+    return build_ics(
+        events, runtime.language, now, bool(runtime.store.ics.get("notes")), runtime.hass.config.time_zone
+    )
 
 
 class GoodDaysIcsView(HomeAssistantView):
