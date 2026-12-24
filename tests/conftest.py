@@ -39,6 +39,9 @@ async def israel(hass: HomeAssistant):
         time_zone="Asia/Jerusalem", country="IL", **{k: JERUSALEM[k] for k in ("latitude", "longitude", "elevation")}
     )
     yield
+    # Saving options reloads the entry in the background; finish that before hass stops,
+    # or the reloaded entry leaves its tick timer behind and the test fails at random.
+    await hass.async_block_till_done()
 
 
 def make_entry(hass: HomeAssistant, **options) -> MockConfigEntry:
