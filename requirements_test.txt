@@ -1,2 +1,5 @@
 pytest-homeassistant-custom-component
 hdate[astral]>=1.1.2
+# habluetooth 10 removed util.recover_adapter, which the latest test plugin still patches.
+# Remove this cap once pytest-homeassistant-custom-component supports it.
+habluetooth<10
