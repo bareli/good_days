@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.11.3 (2026-12-25)
+
+- **Integration category**: the manifest now lists Good Days under calendars and to-dos, the same category as Home Assistant's own Jewish Calendar. No change to the integration's behaviour.
+- Test and CI maintenance: the test setup works again after a `habluetooth` update broke the Home Assistant test package, and the GitHub workflows use current action versions.
+
 ## v0.11.2 (2026-12-12)
 
 - **Calendar link time zone**: the calendar link (ICS feed) now names Home Assistant's time zone (`X-WR-TIMEZONE`), so Google Calendar shows a subscribed Good Days calendar in your zone instead of GMT+0. Event times are still sent in UTC and do not move.
