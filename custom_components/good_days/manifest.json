@@ -1,6 +1,7 @@
 {
   "domain": "good_days",
   "name": "Good Days",
+  "categories": ["productivity_information.calendars_todos"],
   "codeowners": ["@bareli"],
   "config_flow": true,
   "dependencies": ["calendar", "frontend", "http", "lovelace", "panel_custom", "websocket_api"],
